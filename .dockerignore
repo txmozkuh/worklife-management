@@ -1,0 +1,14 @@
+# keep secrets and local junk out of the image
+.env*
+!.env.example
+dta.json
+*service-account*.json
+*.pem
+node_modules
+.next
+.git
+.vercel
+*.tsbuildinfo
+README.md
+Dockerfile
+compose.yaml

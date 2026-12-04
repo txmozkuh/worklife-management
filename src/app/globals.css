@@ -1,26 +1,181 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: lab(94.8471% -.113666 4.74638);
+  --foreground: lab(23.5928% -.430658 11.987);
+  --card: lab(97.7422% -.311315 3.8062);
+  --card-foreground: lab(6.19571% 0 0);
+  --popover: lab(100% 0 0);
+  --popover-foreground: lab(15.4398% -.750706 7.83662);
+  --primary: lab(54.8224% 39.8989 39.18);
+  --primary-foreground: lab(100% 0 0);
+  /* panel / table header bars */
+  --header: var(--primary);
+  --header-foreground: var(--primary-foreground);
+  --secondary: lab(90.7776% -.184685 3.81881);
+  --secondary-foreground: lab(34.0071% -.847846 7.70259);
+  --muted: lab(94.8471% -.113666 4.74638);
+  --muted-foreground: lab(54.826% -.431746 3.79952);
+  --accent: lab(90.7776% -.184685 3.81881);
+  --accent-foreground: lab(15.4398% -.750706 7.83662);
+  --destructive: lab(48.7979% 67.7128 48.8305);
+  --border: lab(89.3847% -.920951 3.43546);
+  --input: lab(72.2926% -.921726 7.61986);
+  --ring: lab(51.3239% .425935 -57.8984);
+  --chart-1: lab(48.0144% 35.7157 40.3495);
+  --chart-2: lab(61.9047% 27.5603 -53.8054);
+  --chart-3: lab(86.2421% -.387222 11.5986);
+  --chart-4: lab(85.6309% 6.82923 -13.1495);
+  --chart-5: lab(47.9954% 36.0641 39.4727);
+  --radius: 0.625rem;
+  --sidebar: lab(96.5529% -.210881 3.62346);
+  --sidebar-foreground: lab(26.0525% -.966966 3.71661);
+  --sidebar-primary: lab(54.8224% 39.8989 39.18);
+  --sidebar-primary-foreground: lab(98.84% .0000298023 -.0000119209);
+  --sidebar-accent: lab(90.6839% .140727 3.78534);
+  --sidebar-accent-foreground: lab(22.164% 0 0);
+  --sidebar-border: lab(93.04% .0000298023 -.0000119209);
+  --sidebar-ring: lab(73.32% -.0000298023 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.245 0 0); /* a step lighter than --sidebar so cards stand out inside the content card */
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  /* panel / table header bars: soft grey, easier on the eyes than near-white */
+  --header: oklch(0.34 0 0);
+  --header-foreground: oklch(0.94 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.62 0.19 259);
+  --chart-2: oklch(0.70 0.16 162);
+  --chart-3: oklch(0.72 0.15 75);
+  --chart-4: oklch(0.65 0.20 300);
+  --chart-5: oklch(0.66 0.21 22);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Tailwind v4 dropped the pointer cursor on buttons — bring it back for everything clickable */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  summary,
+  select:not(:disabled),
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  [role="option"]:not([data-disabled]),
+  [role="menuitem"]:not([data-disabled]),
+  [role="tab"]:not([data-disabled]),
+  [role="combobox"]:not([data-disabled]),
+  [data-slot="sidebar-rail"] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"],
+  [data-disabled] {
+    cursor: not-allowed;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/* Floating sidebar + content card: visible lift in light mode, subtle in dark */
+@utility shadow-panel {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 6px 20px -4px rgb(0 0 0 / 0.1);
+  &:where(.dark, .dark *) {
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Hide balances (see src/components/private-value.tsx) */
+.private-mask {
+  display: none;
+}
+[data-hide-values] .private-value {
+  display: none;
+}
+[data-hide-values] .private-mask {
+  display: inline;
+}
+/* amount axes on charts */
+[data-hide-values] .private-axis .recharts-yAxis-tick-labels {
+  visibility: hidden;
 }
