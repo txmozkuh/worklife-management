@@ -1,0 +1,10 @@
+# never upload secrets or local build output
+.env
+.env.*
+!.env.example
+dta.json
+*service-account*.json
+*.pem
+node_modules
+.next
+.git

@@ -127,6 +127,8 @@ After pulling new code, run `pnpm docker` again to rebuild.
 3. Add `CRON_SECRET` (any long random string) to turn on the daily snapshot. It runs at 01:00 UTC (08:00 Vietnam), as set in `vercel.json`.
 4. Deploy.
 
+`vercel.json` pins the framework to Next.js and runs the server in Singapore (`sin1`): it's close to Vietnam, and OKX refuses connections from US servers (Vercel's default). `.vercelignore` keeps `.env` and key files out of uploads made with the `vercel` command.
+
 ## How to use
 
 ### Every day
