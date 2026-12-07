@@ -28,6 +28,7 @@ export const NAV = [
     items: [
       { title: "Overview", href: "/crypto/overview" },
       { title: "Dashboard", href: "/crypto/dashboard" },
+      { title: "Tracking", href: "/crypto/tracking" },
     ],
   },
 ]
