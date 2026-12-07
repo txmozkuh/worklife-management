@@ -31,6 +31,12 @@ Built with Next.js 16 (App Router, server actions), shadcn/ui (Radix), Recharts 
 - **Sync sheet**: reloads the sheet and saves today's OKX balance, P2P rate and daily snapshot.
 - **Sync P2P**: finds completed OKX P2P buys from the last day, week or month that aren't in the sheet yet, and adds them.
 
+**Tracking**
+
+- **Current spot positions**: every coin in your OKX trading account with amount, average cost, live price and 24h change, value and share of the total, unrealized and total PNL.
+- **Spot orders**: open orders, and filled or canceled orders from the last 3 months, filterable by status and side.
+- **Spot position history**: positions you bought and then sold off in the last 3 months, rebuilt from your fills, with realized PNL (average-cost method, fees included) and win rate.
+
 **Everywhere**
 
 - An **eye button** in the top bar hides every account amount as `******`, which is handy when sharing your screen.
@@ -177,6 +183,7 @@ The sheet's own totals (`M6 = SUM(H6:I39)`, `O6 = SUM(J6:K46)`) stop at rows 39 
 | `OKX_BASE_URL` | | Use another OKX domain (default `https://www.okx.com`) |
 | `CRON_SECRET` | | Turns on the daily Vercel cron (`/api/cron/okx`) |
 | `SHEETS_MOCK_FILE` | | Read demo data from a JSON file instead of the real sheet (UI testing) |
+| `OKX_MOCK_FILE` | | Demo spot data for the Tracking page: `{ balance, pending, orders, fills }` as raw OKX rows (UI testing) |
 
 ## Troubleshooting
 

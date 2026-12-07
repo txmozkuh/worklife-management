@@ -10,7 +10,7 @@ export function okxConfigured() {
   return Boolean(process.env.OKX_API_KEY && process.env.OKX_API_SECRET && process.env.OKX_API_PASSPHRASE)
 }
 
-async function okxGet<T>(path: string): Promise<T> {
+export async function okxGet<T>(path: string): Promise<T> {
   const key = process.env.OKX_API_KEY!
   const secret = process.env.OKX_API_SECRET!
   const passphrase = process.env.OKX_API_PASSPHRASE!
